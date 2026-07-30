@@ -1,0 +1,5 @@
+@{
+    ViewData["Title"] = "Add Newspaper";
+}
+<h2>Add Newspaper</h2>
+<p class="text-muted">Scaffold placeholder — real module code added in a later step.</p>

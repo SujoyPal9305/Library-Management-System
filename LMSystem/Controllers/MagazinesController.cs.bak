@@ -1,0 +1,11 @@
+using Microsoft.AspNetCore.Mvc;
+
+namespace LMSystem.Controllers;
+
+public class MagazinesController : Controller
+{
+    public IActionResult Index()
+    {
+        return View();
+    }
+}

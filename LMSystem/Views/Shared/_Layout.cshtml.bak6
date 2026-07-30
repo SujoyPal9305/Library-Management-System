@@ -1,0 +1,98 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var isLogin = string.Equals(controller, "Login", System.StringComparison.OrdinalIgnoreCase);
+    var quotes = new (string T, string A)[]
+    {
+        ("A room without books is like a body without a soul.", "Marcus Tullius Cicero"),
+        ("So many books, so little time.", "Frank Zappa"),
+        ("There is no friend as loyal as a book.", "Ernest Hemingway"),
+        ("I cannot live without books.", "Thomas Jefferson"),
+        ("Once you learn to read, you will be forever free.", "Frederick Douglass"),
+        ("We read to know we are not alone.", "C.S. Lewis"),
+        ("Today a reader, tomorrow a leader.", "Margaret Fuller"),
+        ("A word after a word after a word is power.", "Margaret Atwood"),
+        ("Reading is to the mind what exercise is to the body.", "Joseph Addison"),
+        ("Books are a uniquely portable magic.", "Stephen King"),
+        ("The world was hers for the reading.", "Betty Smith"),
+        ("A book is a dream you hold in your hands.", "Neil Gaiman"),
+        ("Beware of the person of one book.", "Thomas Aquinas"),
+        ("Books fall open, you fall in.", "David McCord"),
+        ("Read the best books first, or you may not have a chance at all.", "Henry David Thoreau")
+    };
+    var quote = quotes[System.Random.Shared.Next(quotes.Length)];
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LMSystem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <div id="scroll-progress"></div>
+
+    @if (isLogin)
+    {
+        <div id="intro-overlay">
+            <div class="intro-logo">LMSystem</div>
+            <div class="loader-dots"><span></span><span></span><span></span></div>
+        </div>
+    }
+    else
+    {
+        <div id="page-loader">
+            <div class="loader-book" aria-hidden="true">
+                <div class="cover"></div>
+                <div class="pg"></div><div class="pg"></div><div class="pg"></div><div class="pg"></div>
+            </div>
+            <blockquote class="loader-quote">
+                <p>&ldquo;@quote.T&rdquo;</p>
+                &mdash; @quote.A
+            </blockquote>
+        </div>
+    }
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light app-nav sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">LMSystem</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="nav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Books" asp-action="Index">Books</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Student" asp-action="Index">Students</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Librarian" asp-action="Index">Librarians</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Magazines" asp-action="Index">Magazines</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Newspapers" asp-action="Index">Newspapers</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="AboutUS" asp-action="Index">About</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="ContactUS" asp-action="Index">Contact</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Login" asp-action="Index">Login</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Login" asp-action="Logout">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main role="main" class="container mt-4 mb-5">
+        @RenderBody()
+    </main>
+    <footer class="footer mt-auto py-4">
+        <div class="container text-center">&copy; @DateTime.Now.Year &middot; LMSystem</div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

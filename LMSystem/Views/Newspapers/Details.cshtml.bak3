@@ -1,0 +1,17 @@
+@model LMSystem.Models.Newspaper
+@{ ViewData["Title"] = "Newspaper Details"; }
+<div class="container" style="max-width: 640px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white"><h4 class="mb-0">@Model.Title</h4></div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Publisher</dt><dd class="col-sm-9">@Model.Publisher</dd>
+                <dt class="col-sm-3">Published</dt><dd class="col-sm-9">@Model.PublishedDate.ToString("yyyy-MM-dd")</dd>
+                <dt class="col-sm-3">Availability</dt>
+                <dd class="col-sm-9">@if (Model.IsAvailable) { <span class="badge bg-success">Available</span> } else { <span class="badge bg-danger">Checked Out</span> }</dd>
+            </dl>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

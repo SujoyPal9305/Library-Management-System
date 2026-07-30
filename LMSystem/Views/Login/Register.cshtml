@@ -1,0 +1,44 @@
+@model LMSystem.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Sign Up";
+}
+<div class="login-split">
+    <div class="login-left">
+        <div class="login-card-wrap">
+            <a class="login-brand" asp-controller="Home" asp-action="Index">LMSystem</a>
+            <h1>Create account</h1>
+            <p class="text-muted mb-4">Sign up to get started.</p>
+
+            <form asp-action="Register" method="post" class="login-form-el">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control login-input" placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Username" class="form-label">Username (shown on your dashboard)</label>
+                    <input asp-for="Username" class="form-control login-input" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control login-input" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control login-input" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary login-btn w-100">Confirm &amp; Create</button>
+            </form>
+
+            <div class="login-links">
+                <span>Already have an account? <a asp-action="Index">Sign in</a></span>
+            </div>
+        </div>
+    </div>
+    <partial name="_Aside" />
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

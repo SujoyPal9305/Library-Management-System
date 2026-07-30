@@ -1,0 +1,14 @@
+using LMSystem.Filters;
+using LMSystem.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace LMSystem.Controllers;
+
+[ServiceFilter(typeof(AuthCheckFilter))]
+public class DashboardController : Controller
+{
+    public IActionResult Index()
+    {
+        return View(new DashboardModel());
+    }
+}

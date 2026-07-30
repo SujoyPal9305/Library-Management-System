@@ -1,0 +1,31 @@
+@model LMSystem.Models.Book
+@{
+    ViewData["Title"] = "Book Details";
+    string ph = "https://placehold.co/300x450/1f2937/ffffff?text=" + Uri.EscapeDataString(Model.Title ?? "Book");
+    string cover = string.IsNullOrWhiteSpace(Model.CoverImageUrl) ? ph : Model.CoverImageUrl!;
+}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <img src="@cover" onerror="this.onerror=null;this.src='@ph'" class="book-cover-lg" alt="@Model.Title" />
+            </div>
+            <div class="col-md-8">
+                <h3 class="fw-bold mb-3">@Model.Title</h3>
+                <dl class="row">
+                    <dt class="col-sm-3">Author</dt><dd class="col-sm-9">@Model.Author</dd>
+                    <dt class="col-sm-3">ISBN</dt><dd class="col-sm-9">@Model.ISBN</dd>
+                    <dt class="col-sm-3">Published</dt><dd class="col-sm-9">@Model.PublishedDate.ToString("yyyy-MM-dd")</dd>
+                    <dt class="col-sm-3">Availability</dt>
+                    <dd class="col-sm-9">@if (Model.IsAvailable) { <span class="badge bg-success">Available</span> } else { <span class="badge bg-danger">Borrowed</span> }</dd>
+                    @if (!string.IsNullOrWhiteSpace(Model.Description))
+                    {
+                        <dt class="col-sm-3">Description</dt><dd class="col-sm-9">@Model.Description</dd>
+                    }
+                </dl>
+                <a asp-action="Edit" asp-route-id="@Model.BookId" class="btn btn-warning">Edit</a>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

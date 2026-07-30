@@ -1,0 +1,37 @@
+@model LMSystem.Models.Newspaper
+@{
+    ViewData["Title"] = "Newspaper Details";
+    string ph = "https://placehold.co/300x450/3d3d3a/ffffff?text=" + Uri.EscapeDataString(Model.Title ?? "Item");
+    string cover = string.IsNullOrWhiteSpace(Model.ImageUrl) ? ph : Model.ImageUrl!;
+    string logoPh = "https://ui-avatars.com/api/?name=" + Uri.EscapeDataString(Model.Publisher ?? "Publisher") + "&background=CC785C&color=fff&bold=true&size=96";
+    string logo = string.IsNullOrWhiteSpace(Model.PublisherLogoUrl) ? logoPh : Model.PublisherLogoUrl!;
+}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <img src="@cover" onerror="this.onerror=null;this.src='@ph'" class="book-cover-lg" alt="@Model.Title" />
+            </div>
+            <div class="col-md-8">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <img src="@logo" onerror="this.onerror=null;this.src='https://placehold.co/96/CC785C/ffffff?text=Logo'" class="publisher-logo" alt="@Model.Publisher" />
+                    <div>
+                        <h3 class="fw-bold mb-0">@Model.Title</h3>
+                        <div class="text-muted">@Model.Publisher</div>
+                    </div>
+                </div>
+                <dl class="row">
+                    <dt class="col-sm-3">Published</dt><dd class="col-sm-9">@Model.PublishedDate.ToString("yyyy-MM-dd")</dd>
+                    <dt class="col-sm-3">Availability</dt>
+                    <dd class="col-sm-9">@if (Model.IsAvailable) { <span class="badge bg-success">Available</span> } else { <span class="badge bg-danger">Checked Out</span> }</dd>
+                    @if (!string.IsNullOrWhiteSpace(Model.Description))
+                    {
+                        <dt class="col-sm-3">Description</dt><dd class="col-sm-9">@Model.Description</dd>
+                    }
+                </dl>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

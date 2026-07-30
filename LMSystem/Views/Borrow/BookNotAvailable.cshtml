@@ -1,0 +1,6 @@
+@{ ViewData["Title"] = "Book Not Available"; }
+<div class="container text-center mt-5">
+    <h1 class="display-5 text-warning">Book Not Available</h1>
+    <p class="lead">@(TempData["ErrorMessage"] ?? "This book is currently not available.")</p>
+    <a asp-controller="Books" asp-action="Index" class="btn btn-primary">Back to Book List</a>
+</div>

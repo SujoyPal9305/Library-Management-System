@@ -1,0 +1,47 @@
+@model List<LMSystem.Models.StudentModel>
+@{
+    ViewData["Title"] = "Students";
+    var search = ViewData["SearchTerm"] as string;
+    int currentPage = (int)(ViewData["CurrentPage"] ?? 1);
+    int totalPages = (int)(ViewData["TotalPages"] ?? 1);
+}
+@if (TempData["SuccessMessage"] != null) { <div class="alert alert-success">@TempData["SuccessMessage"]</div> }
+@if (TempData["ErrorMessage"] != null) { <div class="alert alert-danger">@TempData["ErrorMessage"]</div> }
+<div class="d-flex justify-content-between mb-3">
+    <a class="btn btn-primary" asp-action="Create">Add New Student</a>
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="text" name="searchTerm" value="@search" class="form-control" placeholder="Search name, email, phone..." />
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+        @if (!string.IsNullOrWhiteSpace(search)) { <a asp-action="Index" class="btn btn-link">Clear</a> }
+    </form>
+</div>
+<table class="table table-bordered align-middle">
+    <thead class="table-dark"><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead>
+    <tbody>
+    @if (Model.Count > 0)
+    {
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.StudentId</td><td>@s.StudentName</td><td>@s.Email</td><td>@s.Phone</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@s.StudentId">Edit</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@s.StudentId" onclick="return confirm('Delete this student?')">Delete</a>
+                </td>
+            </tr>
+        }
+    }
+    else { <tr><td colspan="5" class="text-center text-muted">No students found.</td></tr> }
+    </tbody>
+</table>
+@if (totalPages > 1)
+{
+    <nav><ul class="pagination">
+        @for (int i = 1; i <= totalPages; i++)
+        {
+            <li class="page-item @(currentPage == i ? "active" : "")">
+                <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-searchTerm="@search">@i</a>
+            </li>
+        }
+    </ul></nav>
+}

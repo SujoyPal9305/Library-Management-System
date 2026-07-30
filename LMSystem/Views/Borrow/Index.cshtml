@@ -1,0 +1,25 @@
+@model IEnumerable<LMSystem.Models.BorrowRecord>
+@{ ViewData["Title"] = "Borrow Records"; }
+<h2 class="mb-3">Borrow Records</h2>
+<table class="table table-striped align-middle">
+    <thead class="table-dark">
+        <tr><th>Book</th><th>Borrower</th><th>Email</th><th>Phone</th><th>Borrowed</th><th>Returned</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Book?.Title</td>
+                <td>@r.BorrowerName</td>
+                <td>@r.BorrowerEmail</td>
+                <td>@r.Phone</td>
+                <td>@r.BorrowDate.ToString("yyyy-MM-dd")</td>
+                <td>@(r.ReturnDate.HasValue ? r.ReturnDate.Value.ToString("yyyy-MM-dd") : "-")</td>
+                <td>
+                    @if (r.ReturnDate == null) { <span class="badge bg-warning text-dark">Out</span> }
+                    else { <span class="badge bg-success">Returned</span> }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

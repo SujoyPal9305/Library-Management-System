@@ -1,0 +1,21 @@
+@model LMSystem.Models.Newspaper
+@{ ViewData["Title"] = "Add Newspaper"; }
+<div class="container" style="max-width: 640px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white"><h4 class="mb-0">Add New Newspaper</h4></div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="mb-3"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="Publisher" class="form-label"></label><input asp-for="Publisher" class="form-control" /><span asp-validation-for="Publisher" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="PublishedDate" class="form-label"></label><input asp-for="PublishedDate" type="date" class="form-control" /><span asp-validation-for="PublishedDate" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="ImageUrl" class="form-label"></label><input asp-for="ImageUrl" class="form-control" placeholder="https://... (optional)" /></div>
+                <div class="mb-3"><label asp-for="PublisherLogoUrl" class="form-label"></label><input asp-for="PublisherLogoUrl" class="form-control" placeholder="https://... (optional, auto-generated if blank)" /></div>
+                <div class="mb-4"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea></div>
+                <button type="submit" class="btn btn-success">Save</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,9 @@
+namespace LMSystem.Data;
+
+public static class SeedData
+{
+    public static void Initialize(ApplicationDbContext context)
+    {
+        // Seeding added as modules are implemented.
+    }
+}

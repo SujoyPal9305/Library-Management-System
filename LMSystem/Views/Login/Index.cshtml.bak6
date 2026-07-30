@@ -1,0 +1,71 @@
+@*
+  Views/Login/Index.cshtml
+  Split-screen login page. No nav tabs (uses _LoginLayout).
+*@
+@{
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-split-wrap">
+
+    <!-- LEFT: elongated login card -->
+    <section class="login-left">
+        <div class="login-card">
+            <div class="login-brand">
+                <span class="login-brand-mark">LMS</span>
+                <span class="login-brand-name">Library Management System</span>
+            </div>
+
+            <h1 class="login-title">Welcome back</h1>
+            <p class="login-subtitle">Sign in to continue to your dashboard</p>
+
+            <form asp-controller="Login" asp-action="Index" method="post" class="login-form">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="login-error"></div>
+
+                <label asp-for="username" class="login-label">Username</label>
+                <input asp-for="username" class="login-input" autocomplete="username" placeholder="Enter your username" />
+                <span asp-validation-for="username" class="login-field-error"></span>
+
+                <label asp-for="password" class="login-label">Password</label>
+                <input asp-for="password" type="password" class="login-input" autocomplete="current-password" placeholder="Enter your password" />
+                <span asp-validation-for="password" class="login-field-error"></span>
+
+                <button type="submit" class="login-btn">Sign in</button>
+            </form>
+
+            <p class="login-footnote">&copy; @DateTime.Now.Year LMSystem</p>
+        </div>
+    </section>
+
+    <!-- RIGHT: cycling media pane + rotating taglines -->
+    <section class="login-right" id="loginMediaPane">
+        <div class="login-media-layer">
+            <video class="login-video active" muted playsinline preload="auto" data-src="~/videos/reading1.mp4"></video>
+            <video class="login-video" muted playsinline preload="auto" data-src="~/videos/reading2.mp4"></video>
+            <video class="login-video" muted playsinline preload="auto" data-src="~/videos/reading3.mp4"></video>
+
+            <div class="login-media-fallback">
+                <svg viewBox="0 0 200 200" class="login-fallback-svg" aria-hidden="true">
+                    <rect x="40" y="60" width="120" height="90" rx="6" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <line x1="100" y1="60" x2="100" y2="150" stroke="currentColor" stroke-width="4"/>
+                    <path d="M40 70 Q70 55 100 70" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <path d="M160 70 Q130 55 100 70" fill="none" stroke="currentColor" stroke-width="3"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="login-media-overlay"></div>
+
+        <div class="login-tagline-wrap">
+            <p class="login-tagline active" data-index="0">All your books, stored in one place - managed in one place.</p>
+            <p class="login-tagline" data-index="1">Track every borrow and return, automatically, in real time.</p>
+            <p class="login-tagline" data-index="2">Magazines, newspapers, and books - one system, one search.</p>
+            <p class="login-tagline" data-index="3">Built for librarians. Simple enough for everyone else.</p>
+            <p class="login-tagline" data-index="4">Find any title in seconds with instant search and paging.</p>
+        </div>
+    </section>
+
+</div>

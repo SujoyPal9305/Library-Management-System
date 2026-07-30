@@ -1,0 +1,5 @@
+@{
+    ViewData["Title"] = "Borrow";
+}
+<h2>Borrow</h2>
+<p class="text-muted">Scaffold placeholder — real module code added in a later step.</p>

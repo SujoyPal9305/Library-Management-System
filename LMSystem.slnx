@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="LMSystem.Tests/LMSystem.Tests.csproj" />
+  <Project Path="LMSystem/LMSystem.csproj" />
+</Solution>

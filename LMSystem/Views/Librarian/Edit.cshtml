@@ -1,0 +1,19 @@
+@model LMSystem.Models.LibrarianModel
+@{ ViewData["Title"] = "Edit Librarian"; }
+<div class="container" style="max-width: 640px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-info text-white"><h4 class="mb-0">Edit Librarian</h4></div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="LibrarianId" />
+                <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="Age" class="form-label"></label><input asp-for="Age" class="form-control" /><span asp-validation-for="Age" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="Phone" class="form-label"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+                <button type="submit" class="btn btn-primary">Update</button>
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
